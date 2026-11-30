@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dockview material layer demo</title>
+<style>
+  :root { color-scheme: light dark; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: grid; grid-template-rows: auto 1fr; gap: 8px; padding: 8px;
+    box-sizing: border-box; font-family: Roboto, 'Segoe UI', system-ui, sans-serif;
+    background: #fef7ff; color: #1d1b20;
+  }
+  @media (prefers-color-scheme: dark) { body { background: #141218; color: #e6e0e9; } }
+  header { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; }
+  header .dv-material-tab-search { flex: 1 1 320px; }
+  header button.app {
+    min-height: 40px; padding: 0 16px; border-radius: 20px; border: 1px solid #79747e;
+    background: transparent; color: inherit; font: inherit; cursor: pointer;
+  }
+  #dock { min-height: 0; }
+  .panel { padding: 16px; line-height: 1.5; }
+  .note { font-size: 12px; opacity: .75; }
+</style>
+</head>
+<body>
+<header>
+  <div id="search-slot"></div>
+  <button class="app" id="reset">Reset layout</button>
+  <span class="note">Demonstration of the fork's material layer. Panel contents are placeholders.</span>
+</header>
+<div id="dock"></div>
+<script src="../../packages/dockview-core/dist/dockview-core.js"></script>
+<script>
+  const dv = window['dockview-core'];
+  const notes = {
+    log: 'Right-click a tab for its menu and shortcuts. Alt+Shift+L locks the active tab.',
+    notes: 'Tabs carry a visible Close label. Locked tabs hide it.',
+    chart: 'Narrow the window below 600 px to fold every panel into one group.',
+    settings: 'Alt+Shift+Arrow moves the active tab to the next group.',
+    search: 'Type in the search box, or open the .* builder for a regular expression.',
+  };
+  class Panel {
+    constructor() { this.element = document.createElement('div'); this.element.className = 'panel'; }
+    init(p) { this.element.textContent = notes[p.params?.note] ?? p.title ?? ''; }
+  }
+  function defaultLayout(api) {
+    api.addPanel({ id: 'log', title: 'Alpha log', component: 'panel', params: { note: 'log' } });
+    api.addPanel({ id: 'notes', title: 'Beta notes', component: 'panel', params: { note: 'notes' } });
+    api.addPanel({ id: 'search', title: 'Search help', component: 'panel', params: { note: 'search' } });
+    api.addPanel({ id: 'chart', title: 'Gamma chart', component: 'panel', params: { note: 'chart' },
+      position: { referencePanel: 'log', direction: 'right' } });
+    api.addPanel({ id: 'settings', title: 'Settings', component: 'panel', params: { note: 'settings' },
+      position: { referencePanel: 'chart', direction: 'below' } });
+  }
+  // ?locale=yue for Cantonese, ?locale=en-yue for both; ?tabs=12 adds filler
+  // tabs to the first group so the strip scrolls.
+  const query = new URLSearchParams(location.search);
+  const locale = ['en', 'yue', 'en-yue'].includes(query.get('locale')) ? query.get('locale') : 'en';
+  document.documentElement.lang = locale === 'yue' ? 'zh-HK' : 'en';
+  const dock = dv.createMaterialDockview(document.getElementById('dock'), {
+    locale,
+    dockview: { createComponent: () => new Panel() },
+    createDefaultLayout: defaultLayout,
+    personId: 'demo',
+  });
+  if (dock.api.panels.length === 5 && !dock.api.getPanel('log').group.panels.some((p) => dock.pins.isPinned(p.id))) {
+    dock.pins.setPinned('log', true);
+    dock.locks.setLocked('notes', true);
+    dv.createNamedTabGroup({ api: dock.api, panelIds: ['chart'], name: 'Charts', color: 'tertiary' });
+  }
+  const filler = Math.min(Number(query.get('tabs')) || 0, 40);
+  for (let i = 1; i <= filler; i++) {
+    if (!dock.api.getPanel(`filler-${i}`)) {
+      dock.api.addPanel({ id: `filler-${i}`, title: `Filler tab ${i}`, component: 'panel',
+        position: { referencePanel: 'log', direction: 'within' } });
+    }
+  }
+  document.getElementById('search-slot').appendChild(dock.search.element);
+  document.getElementById('reset').onclick = () => dock.resetLayout();
+  const fit = () => {
+    const el = document.getElementById('dock');
+    dock.api.layout(el.clientWidth, el.clientHeight);
+  };
+  new ResizeObserver(fit).observe(document.getElementById('dock'));
+  window.__dock = dock;
+</script>
+</body>
+</html>

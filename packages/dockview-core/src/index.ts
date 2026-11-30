@@ -282,3 +282,6 @@ export {
 export { FloatingGroupModule } from './dockview/floatingGroupService';
 export { EdgeGroupModule } from './dockview/edgeGroupService';
 export { createCloseButton, createPinButton } from './svg';
+
+// Material layer: the Material Design 3 tab features built into this fork.
+export * from './material';

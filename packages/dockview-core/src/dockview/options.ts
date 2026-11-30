@@ -74,6 +74,11 @@ export interface ContextMenuItemConfig {
     element?: HTMLElement;
     action?: () => void;
     disabled?: boolean;
+    /**
+     * Keyboard shortcut text shown at the end of a `label` item, for example
+     * `Alt+Shift+W`. Display only; the host binds the key itself.
+     */
+    shortcut?: string;
 }
 
 export type ContextMenuItem = BuiltInContextMenuItem | ContextMenuItemConfig;

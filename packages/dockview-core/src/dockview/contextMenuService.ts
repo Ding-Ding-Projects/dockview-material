@@ -56,7 +56,8 @@ function buildItem(
     label: string,
     close: () => void,
     action: () => void,
-    disabled?: boolean
+    disabled?: boolean,
+    shortcut?: string
 ): HTMLElement {
     const el = document.createElement('div');
     el.className = 'dv-context-menu-item';
@@ -65,7 +66,18 @@ function buildItem(
         el.classList.add('dv-context-menu-item--disabled');
         el.setAttribute('aria-disabled', 'true');
     }
-    el.textContent = label;
+    if (shortcut) {
+        const text = document.createElement('span');
+        text.className = 'dv-context-menu-item-label';
+        text.textContent = label;
+        const kbd = document.createElement('kbd');
+        kbd.className = 'dv-context-menu-item-shortcut';
+        kbd.textContent = shortcut;
+        el.append(text, kbd);
+        el.setAttribute('aria-keyshortcuts', shortcut.replace(/ /g, ''));
+    } else {
+        el.textContent = label;
+    }
     if (!disabled) {
         el.addEventListener('click', () => {
             action();
@@ -395,7 +407,8 @@ export class ContextMenuController implements IContextMenuService {
                     item.label,
                     close,
                     () => item.action?.(),
-                    item.disabled
+                    item.disabled,
+                    item.shortcut
                 )
             );
         }

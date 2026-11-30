@@ -33,3 +33,4 @@ playwright/.cache/
 # Generated demo-recorder output (the recorder tooling itself is tracked)
 scripts/record/out/
 packages/docs/scripts/record/out/
+dist-packages/

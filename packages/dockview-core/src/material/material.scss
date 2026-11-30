@@ -1,0 +1,393 @@
+// Material Design 3 theme for dockview.
+//
+// Every colour reads a Material Design 3 system token first (`--md-sys-*`),
+// so a host app that loads its token sheet recolours the
+// whole dock. The fallbacks are the baseline light and dark tonal palettes.
+// Dark mode follows the operating system unless the host forces a mode with
+// `data-theme="light"` / `data-theme="dark"` on an ancestor.
+
+// The theme object pairs this class with `dockview-theme-light`, which
+// supplies the core variables. The doubled selector below outranks the light
+// theme, whatever order the compiled sheets are concatenated in.
+
+@mixin dv-material-light {
+    --dv-material-surface: var(--md-sys-color-surface, #fef7ff);
+    --dv-material-surface-container: var(
+        --md-sys-color-surface-container,
+        #f3edf7
+    );
+    --dv-material-surface-container-high: var(
+        --md-sys-color-surface-container-high,
+        #ece6f0
+    );
+    --dv-material-on-surface: var(--md-sys-color-on-surface, #1d1b20);
+    --dv-material-on-surface-variant: var(
+        --md-sys-color-on-surface-variant,
+        #49454f
+    );
+    --dv-material-primary: var(--md-sys-color-primary, #6750a4);
+    --dv-material-secondary-container: var(
+        --md-sys-color-secondary-container,
+        #e8def8
+    );
+    --dv-material-on-secondary-container: var(
+        --md-sys-color-on-secondary-container,
+        #1d192b
+    );
+    --dv-material-outline-variant: var(
+        --md-sys-color-outline-variant,
+        #cac4d0
+    );
+}
+
+@mixin dv-material-dark {
+    --dv-material-surface: var(--md-sys-color-surface, #141218);
+    --dv-material-surface-container: var(
+        --md-sys-color-surface-container,
+        #211f26
+    );
+    --dv-material-surface-container-high: var(
+        --md-sys-color-surface-container-high,
+        #2b2930
+    );
+    --dv-material-on-surface: var(--md-sys-color-on-surface, #e6e0e9);
+    --dv-material-on-surface-variant: var(
+        --md-sys-color-on-surface-variant,
+        #cac4d0
+    );
+    --dv-material-primary: var(--md-sys-color-primary, #d0bcff);
+    --dv-material-secondary-container: var(
+        --md-sys-color-secondary-container,
+        #4a4458
+    );
+    --dv-material-on-secondary-container: var(
+        --md-sys-color-on-secondary-container,
+        #e8def8
+    );
+    --dv-material-outline-variant: var(
+        --md-sys-color-outline-variant,
+        #49454f
+    );
+}
+
+.dockview-theme-light.dockview-theme-material {
+    @include dv-material-light();
+
+    --dv-tabs-and-actions-container-font-size: 14px;
+    --dv-tabs-and-actions-container-height: 48px;
+    --dv-tab-font-size: 14px;
+    --dv-border-radius: 12px;
+    --dv-tab-border-radius: 12px 12px 0 0;
+    --dv-dropdown-border-radius: 12px;
+    --dv-tab-group-chip-border-radius: 8px;
+
+    --dv-group-view-background-color: var(--dv-material-surface);
+    --dv-tabs-and-actions-container-background-color: var(
+        --dv-material-surface-container
+    );
+    --dv-activegroup-visiblepanel-tab-background-color: var(
+        --dv-material-secondary-container
+    );
+    --dv-activegroup-hiddenpanel-tab-background-color: transparent;
+    --dv-inactivegroup-visiblepanel-tab-background-color: var(
+        --dv-material-surface-container-high
+    );
+    --dv-inactivegroup-hiddenpanel-tab-background-color: transparent;
+    --dv-tab-divider-color: var(--dv-material-outline-variant);
+    --dv-activegroup-visiblepanel-tab-color: var(
+        --dv-material-on-secondary-container
+    );
+    --dv-activegroup-hiddenpanel-tab-color: var(
+        --dv-material-on-surface-variant
+    );
+    --dv-inactivegroup-visiblepanel-tab-color: var(--dv-material-on-surface);
+    --dv-inactivegroup-hiddenpanel-tab-color: var(
+        --dv-material-on-surface-variant
+    );
+    --dv-separator-border: var(--dv-material-outline-variant);
+    --dv-paneview-header-border-color: var(--dv-material-outline-variant);
+    --dv-sash-color: transparent;
+    --dv-active-sash-color: var(--dv-material-primary);
+    --dv-paneview-active-outline-color: var(--dv-material-primary);
+    --dv-drag-over-background-color: color-mix(
+        in srgb,
+        var(--dv-material-primary) 16%,
+        transparent
+    );
+    --dv-drag-over-border-color: var(--dv-material-primary);
+    --dv-icon-hover-background-color: color-mix(
+        in srgb,
+        var(--dv-material-on-surface) 8%,
+        transparent
+    );
+    --dv-scrollbar-background-color: var(--dv-material-outline-variant);
+    --dv-floating-box-shadow:
+        0 4px 8px 3px rgba(0, 0, 0, 0.15), 0 1px 3px rgba(0, 0, 0, 0.3);
+    --dv-floating-border: 1px solid var(--dv-material-outline-variant);
+
+    --dv-material-motion-duration: 200ms;
+    --dv-material-motion-easing: cubic-bezier(0.2, 0, 0, 1);
+
+    color: var(--dv-material-on-surface);
+    font-family: var(
+        --md-ref-typeface-plain,
+        Roboto,
+        'Segoe UI',
+        system-ui,
+        sans-serif
+    );
+
+    &.dockview-theme-material-dark,
+    [data-theme='dark'] & {
+        @include dv-material-dark();
+    }
+
+    @media (prefers-color-scheme: dark) {
+        &:not(.dockview-theme-material-light) {
+            @include dv-material-dark();
+        }
+    }
+
+    [data-theme='light'] & {
+        @include dv-material-light();
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        --dv-material-motion-duration: 0ms;
+        --dv-active-sash-transition-duration: 0s;
+        --dv-active-sash-transition-delay: 0s;
+
+        *,
+        *::before,
+        *::after {
+            transition-duration: 0s !important;
+            animation-duration: 0s !important;
+        }
+    }
+}
+
+// The material tab renderer.
+.dv-material-tab {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 100%;
+    min-width: 0;
+    padding: 0 8px 0 16px;
+    font-weight: 500;
+    letter-spacing: 0.1px;
+
+    .dv-material-tab-title {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .dv-material-tab-badge {
+        display: inline-flex;
+        align-items: center;
+        color: var(--dv-material-primary, currentColor);
+
+        &[hidden] {
+            display: none;
+        }
+
+        .dv-svg {
+            fill: currentColor;
+        }
+    }
+
+    .dv-material-tab-close {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        min-height: 32px;
+        padding: 0 10px;
+        margin-left: 4px;
+        border: 0;
+        border-radius: 16px;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        font-size: 12px;
+        cursor: pointer;
+        transition: background-color var(--dv-material-motion-duration, 200ms)
+            var(--dv-material-motion-easing, ease);
+
+        &[hidden] {
+            display: none;
+        }
+
+        .dv-svg {
+            fill: currentColor;
+        }
+
+        &:hover,
+        &:focus-visible {
+            background-color: var(
+                --dv-icon-hover-background-color,
+                rgba(0, 0, 0, 0.08)
+            );
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--dv-material-primary, currentColor);
+            outline-offset: 1px;
+        }
+    }
+
+    // Touch screens get a 48px tap target on the close button.
+    @media (pointer: coarse) {
+        .dv-material-tab-close {
+            min-height: 48px;
+            min-width: 48px;
+        }
+    }
+}
+
+// Pinned tabs stay in view while the strip scrolls. A hidden pinned tab gets
+// an opaque layer so the unpinned tabs sliding underneath do not show
+// through. dockview sets tab background colours with very specific selectors,
+// so the layer is a background image, which those rules never touch; the
+// active tab keeps its own opaque colour.
+.dockview-theme-material .dv-tabs-container > .dv-tab.dv-material-sticky-tab {
+    position: sticky;
+    z-index: 2;
+
+    &:not(.dv-active-tab) {
+        background-image: linear-gradient(
+            var(--dv-material-surface-container, #f3edf7),
+            var(--dv-material-surface-container, #f3edf7)
+        );
+    }
+}
+
+// Material Design 3 menu: a surface container with 48px rows.
+.dockview-theme-material {
+    --dv-context-menu-background-color: var(--dv-material-surface-container);
+    --dv-context-menu-color: var(--dv-material-on-surface);
+
+    .dv-context-menu {
+        padding: 8px 0;
+        min-width: 220px;
+    }
+
+    .dv-context-menu-item {
+        height: 48px;
+        padding: 0 16px;
+        font-size: 14px;
+    }
+
+    .dv-context-menu-separator {
+        margin: 8px 0;
+    }
+}
+
+// Tab search with the adjacent regex builder. It usually sits outside the
+// dock, so it carries its own colour roles.
+.dv-material-tab-search {
+    @include dv-material-light();
+
+    @media (prefers-color-scheme: dark) {
+        @include dv-material-dark();
+    }
+
+    [data-theme='dark'] & {
+        @include dv-material-dark();
+    }
+
+    [data-theme='light'] & {
+        @include dv-material-light();
+    }
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    border-radius: 16px;
+    background: var(--dv-material-surface-container-high, #ece6f0);
+    color: var(--dv-material-on-surface, inherit);
+    font-size: 14px;
+    max-width: 100%;
+    box-sizing: border-box;
+
+    .dv-material-search-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+    }
+
+    input[type='search'],
+    input[type='text'] {
+        flex: 1 1 160px;
+        min-width: 0;
+        min-height: 40px;
+        padding: 0 12px;
+        border: 1px solid var(--dv-material-outline-variant, #cac4d0);
+        border-radius: 8px;
+        background: var(--dv-material-surface, #fff);
+        color: inherit;
+        font: inherit;
+    }
+
+    button {
+        min-height: 40px;
+        padding: 0 12px;
+        border: 1px solid var(--dv-material-outline-variant, #cac4d0);
+        border-radius: 20px;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+
+        &[aria-pressed='true'] {
+            background: var(--dv-material-secondary-container, #e8def8);
+            color: var(--dv-material-on-secondary-container, inherit);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--dv-material-primary, currentColor);
+            outline-offset: 1px;
+        }
+    }
+
+    .dv-material-regex-builder[hidden] {
+        display: none;
+    }
+
+    .dv-material-search-status {
+        font-size: 12px;
+        color: var(--dv-material-on-surface-variant, inherit);
+
+        &.dv-material-search-error {
+            color: var(--md-sys-color-error, #b3261e);
+        }
+    }
+
+    ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        max-height: 320px;
+        overflow: auto;
+    }
+
+    li {
+        padding: 8px 12px;
+        border-radius: 8px;
+        cursor: pointer;
+        overflow-wrap: anywhere;
+
+        &[aria-selected='true'] {
+            background: var(--dv-material-secondary-container, #e8def8);
+        }
+
+        mark {
+            background: transparent;
+            color: var(--dv-material-primary, inherit);
+            font-weight: 700;
+        }
+    }
+}
